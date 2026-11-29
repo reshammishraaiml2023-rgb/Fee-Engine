@@ -5,7 +5,10 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app import config  # noqa: F401
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./fitmind.db")
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:////tmp/fitmind.db" if os.getenv("VERCEL") else "sqlite:///./fitmind.db",
+)
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 

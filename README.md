@@ -42,3 +42,24 @@ python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 The backend creates its local SQLite database on startup and seeds a demo account: `aarav.sharma@example.com` / `fitmind123`. You can also register a new account. Start the frontend with `npm run dev` in another terminal.
+
+## Vercel Deployment
+
+This repository includes a FastAPI entry point for Vercel under `api/index.py`.
+
+In Vercel Project Settings, set these Environment Variables:
+
+```text
+VITE_API_BASE_URL=same-origin
+GEMINI_API_KEY=<your-new-Gemini-api-key>
+JWT_SECRET_KEY=<a-long-random-secret>
+CORS_ORIGINS=<your-vercel-app-origin>
+```
+
+Redeploy after changing environment variables. Do not paste or commit the Gemini API key in source code.
+
+For persistent accounts and data, also set `DATABASE_URL` to a PostgreSQL connection string. For example:
+
+```text
+DATABASE_URL=postgresql://username:password@host/database
+```
