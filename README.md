@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FitMind AI — Personal AI Nutrition & Fitness Coach
 
 A modern SaaS web application built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Recharts**, **Framer Motion**, and **Lucide React**.
@@ -42,3 +43,7 @@ python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 The backend creates its local SQLite database on startup and seeds a demo account: `aarav.sharma@example.com` / `fitmind123`. You can also register a new account. Start the frontend with `npm run dev` in another terminal.
+=======
+# Fee-Engine
+Smart Fee Collection System is a college fee management web application built using Flask for backend and HTML/CSS for frontend. It allows students to view and pay their fees while admins can manage student records, track payments, analyze fee data, and automate reminders for pending dues.
+>>>>>>> a1a6f615a160df5b2236c4a7626323d7f1206310
