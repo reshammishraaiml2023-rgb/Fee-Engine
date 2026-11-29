@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # FitMind AI — Personal AI Nutrition & Fitness Coach
 
 A modern SaaS web application built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Recharts**, **Framer Motion**, and **Lucide React**.
@@ -43,7 +42,24 @@ python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 The backend creates its local SQLite database on startup and seeds a demo account: `aarav.sharma@example.com` / `fitmind123`. You can also register a new account. Start the frontend with `npm run dev` in another terminal.
-=======
-# Fee-Engine
-Smart Fee Collection System is a college fee management web application built using Flask for backend and HTML/CSS for frontend. It allows students to view and pay their fees while admins can manage student records, track payments, analyze fee data, and automate reminders for pending dues.
->>>>>>> a1a6f615a160df5b2236c4a7626323d7f1206310
+
+## Vercel Deployment
+
+This repository includes a FastAPI entry point for Vercel under `api/index.py`.
+
+In Vercel Project Settings, set these Environment Variables:
+
+```text
+VITE_API_BASE_URL=same-origin
+GEMINI_API_KEY=<your-new-Gemini-api-key>
+JWT_SECRET_KEY=<a-long-random-secret>
+CORS_ORIGINS=<your-vercel-app-origin>
+```
+
+Redeploy after changing environment variables. Do not paste or commit the Gemini API key in source code.
+
+For persistent accounts and data, also set `DATABASE_URL` to a PostgreSQL connection string. For example:
+
+```text
+DATABASE_URL=postgresql://username:password@host/database
+```

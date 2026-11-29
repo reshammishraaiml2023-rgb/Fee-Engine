@@ -6,8 +6,11 @@ import type {
   UserProfile,
 } from '@/types'
 
+const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.trim()
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'http://localhost:8000'
+  !configuredApiUrl || configuredApiUrl === 'same-origin'
+    ? ''
+    : configuredApiUrl.replace(/\/$/, '')
 
 export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true'
 
@@ -28,10 +31,18 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.set('Authorization', `Bearer ${token}`)
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  })
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+    })
+  } catch {
+    throw new ApiError(
+      `Unable to reach the API server. Check VITE_API_BASE_URL and confirm the backend is deployed.`,
+      0,
+    )
+  }
 
   if (!response.ok) {
     let message = `HTTP ${response.status}`
